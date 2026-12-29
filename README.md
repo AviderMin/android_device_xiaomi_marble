@@ -22,3 +22,28 @@ Front camera | 16MP in-display
 ## Device picture
 
 ![POCO F5](https://i02.appmifile.com/173_operator_sg/20/04/2023/27b9038f6166371bea81e9b5aad9a66a.png "POCO F5 in black, white and blue")
+
+## AviumUI 17.2
+
+Use product `avium_marble`. This checkout includes the LineageOS lineage-24.0
+marble and SM8450 platform configurations. The matching AviderMin vendor
+repository includes both sets of proprietary files. No separate Xiaomi
+common device or vendor checkout is required.
+
+| Path | Source | Branch |
+| --- | --- | --- |
+| device/xiaomi/marble | AviderMin/android_device_xiaomi_marble | avium-17.2 |
+| vendor/xiaomi/marble | AviderMin/proprietary_vendor_xiaomi_marble | avium-17.2 |
+| hardware/xiaomi | LineageOS/android_hardware_xiaomi | lineage-24.0 |
+| kernel/xiaomi/sm8450 | LineageOS/android_kernel_xiaomi_sm8450 | lineage-24.0 |
+| kernel/xiaomi/sm8450-devicetrees | LineageOS/android_kernel_xiaomi_sm8450-devicetrees | lineage-24.0 |
+| kernel/xiaomi/sm8450-modules | LineageOS/android_kernel_xiaomi_sm8450-modules | lineage-24.0 |
+
+The kernel paths follow the upstream layout. Verify the kernel, device
+trees and external modules as a set before building. The CN hardware
+variant loads properties/build_CN.prop for Redmi Note 12 Turbo. The base
+product fingerprint and firmware list follow global OS3.0.4.0.VMRMIXM.
+Check regional firmware compatibility before flashing. Platform blobs and
+device blobs have separate origins documented in proprietary-files.txt.
+
+Initial port. Full ROM compilation and hardware testing are pending.
