@@ -10,6 +10,8 @@ $(call inherit-product, device/xiaomi/marble/device.mk)
 TARGET_SCREEN_WIDTH := 1080
 TARGET_SCREEN_HEIGHT := 2400
 
+AVIUM_MAINTAINER := AviderMin
+AVIUM_IS_OFFICIAL := false
 AVIUM_SETTINGS_SOC_MODEL_NAME := Snapdragon 7+ Gen 2
 AVIUM_SETTINGS_DEVICE_CODENAME := marble
 
