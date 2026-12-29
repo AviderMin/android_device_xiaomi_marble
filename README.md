@@ -42,7 +42,8 @@ common device or vendor checkout is required.
 The kernel paths follow the upstream layout. Verify the kernel, device
 trees and external modules as a set before building. The CN hardware
 variant loads properties/build_CN.prop for Redmi Note 12 Turbo. The base
-product fingerprint and firmware list follow global OS3.0.4.0.VMRMIXM.
+product uses the China OS3.0.5.0.VMRCNXM fingerprint. The bundled firmware
+remains from global OS3.0.4.0.VMRMIXM.
 Check regional firmware compatibility before flashing. Platform blobs and
 device blobs have separate origins documented in proprietary-files.txt.
 
