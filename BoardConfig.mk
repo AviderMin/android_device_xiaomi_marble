@@ -257,3 +257,6 @@ TARGET_OTA_ASSERT_DEVICE := marble,marblein
 
 # Screen density
 TARGET_SCREEN_DENSITY := 440
+
+# Dolby DMS is declared by the stock vendor manifest fragment.
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/dolby/framework_matrix.xml

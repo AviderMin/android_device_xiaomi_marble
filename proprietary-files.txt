@@ -22,6 +22,19 @@ vendor/lib64/libmcs.so
 vendor/lib64/libqtigefar.so
 vendor/lib64/soundfx/libasphere.so
 
+# Dolby Atmos - OS3.0.5.0.VMRCNXM
+vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service|1079c353a2b0b1eca4258568ba30529245d12d20
+vendor/etc/dolby/dax-default.xml|bcf53082712416789ab4adeb415a9f1993a57500
+vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc|29296ebfe89b2697fec573be73cc3757fd97bed6
+vendor/etc/vintf/manifest/manifest_vendor.dolby.hardware.dms.xml|e14caab9b769e58a993583c0486d58b30249ca92
+vendor/lib64/libdapparamstorage.so|cb42c507e82bb60fae4ab0b5e1a837817f7f5edb
+vendor/lib64/libdlbdsservice.so|3b54efaee4693dcc600faf46b90d7bc170e916a2
+vendor/lib64/soundfx/libhwdap.so|2944a7fdbd92ac61f4b50f937b21eefcf3733493
+vendor/lib64/soundfx/libswgamedap.so|a3dcbbaf405849666ee9e5407d71790882776b85
+vendor/lib64/soundfx/libswvqe.so|bb6bd9a942bb3f3d81c91bcbeed3a86af32efbd6
+vendor/lib64/vendor.dolby.hardware.dms@2.0-impl.so|3e56be6520c095bbc705a223709e2f140909944b
+vendor/lib64/vendor.dolby.hardware.dms@2.0.so|e5c3409c9422297055cc79eff526e625be79ac32
+
 # Bluetooth
 vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti
 vendor/etc/init/android.hardware.bluetooth@1.0-service-qti.rc
