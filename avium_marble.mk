@@ -7,12 +7,16 @@
 # Inherit from marble device
 $(call inherit-product, device/xiaomi/marble/device.mk)
 
+TARGET_SCREEN_WIDTH := 1080
+TARGET_SCREEN_HEIGHT := 2400
+
 AVIUM_SETTINGS_SOC_MODEL_NAME := Snapdragon 7+ Gen 2
 AVIUM_SETTINGS_DEVICE_CODENAME := marble
 
 $(call inherit-product, vendor/avium/config/common_full_phone.mk)
 
 PRODUCT_NAME := avium_marble
+PRODUCT_SYSTEM_NAME := marble
 PRODUCT_DEVICE := marble
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := Redmi
