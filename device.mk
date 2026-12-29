@@ -56,3 +56,9 @@ $(call soong_config_set_bool,qti_vibrator,use_effect_stream,true)
 
 # Dolby Atmos
 PRODUCT_PACKAGES += XiaomiDolby
+
+# Dolby Vision
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/media/media_codecs_dolby_vision.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_dolby_vision.xml
+
+PRODUCT_PACKAGES += libstagefright_foundation-v33.vendor

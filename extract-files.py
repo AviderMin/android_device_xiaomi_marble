@@ -48,6 +48,16 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    # Keep DAX audio and the Android 13 Dolby Vision media ABI separate.
+    (
+        'vendor/lib/c2.dolby.egl.so',
+        'vendor/lib/c2.dolby.hevc.dec.so',
+        'vendor/lib/c2.dolby.hevc.sec.dec.so',
+        'vendor/lib/c2.dolby.hevc.enc.so',
+        'vendor/lib/libdolbyvision.so',
+    ): blob_fixup().replace_needed(
+        'libstagefright_foundation.so', 'libstagefright_foundation-v33.so'
+    ),
     'system/framework/WfdCommon.jar': blob_fixup()
         .apktool_patch('blob-patches/WfdCommon.patch'),
     'system_ext/etc/seccomp_policy/tcmd.policy': blob_fixup()
@@ -83,11 +93,14 @@ blob_fixups: blob_fixups_user_type = {
        'vendor/etc/media_codecs_diwali_v1.xml',
        'vendor/etc/media_codecs_diwali_v2.xml',
        'vendor/etc/media_codecs_taro.xml',
-       'vendor/etc/media_codecs_ukee.xml',
     ): blob_fixup()
         .regex_replace('.+media_codecs_(google_audio|google_c2|google_telephony|vendor_audio).+\n', ''),
-    'vendor/etc/vintf/manifest/c2_manifest_vendor.xml': blob_fixup()
-        .regex_replace('.+dolby.+\n', ''),
+    'vendor/etc/media_codecs_ukee.xml': blob_fixup()
+        .regex_replace('.+media_codecs_(google_audio|google_c2|google_telephony|vendor_audio|dolby_vision).+\n', '')
+        .regex_replace(
+            r'([ ]*)<Include href="media_codecs_c2_audio.xml" />',
+            r'\1<Include href="media_codecs_dolby_vision.xml" />\n\1<Include href="media_codecs_c2_audio.xml" />',
+        ),
     (
         'vendor/lib64/libdpps.so',
         'vendor/lib64/libsnapdragoncolor-manager.so',
