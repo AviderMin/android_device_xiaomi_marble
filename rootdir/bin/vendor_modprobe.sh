@@ -18,6 +18,11 @@ do
 	if [ ! -e ${dir}/modules.load ]; then
 		continue
 	fi
+	# Android modprobe takes the optional load-file argument attached to -a.
+	if ! "${MODPROBE}" -b -s -a"${dir}/modules.load.gki"; then
+		echo "Failed to load GKI modules from ${dir}" >&2
+		exit 1
+	fi
 	if [ -e ${dir}/modules.blocklist ]; then
 		blocklist_expr="$(sed -n -e 's/blocklist \(.*\)/\1/p' ${dir}/modules.blocklist | sed -e 's/-/_/g' -e 's/^/-e /')"
 	else

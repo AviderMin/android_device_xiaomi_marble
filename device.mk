@@ -13,6 +13,10 @@ $(call inherit-product, device/xiaomi/marble/common.mk)
 # Inherit from the proprietary version
 $(call inherit-product, vendor/xiaomi/marble/marble-vendor.mk)
 
+# GKI modules must load before the Qualcomm and Xiaomi drivers.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/kernel/modules/modules.load.gki:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/modules.load.gki
+
 # Init scripts
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/init.marble.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.marble.rc

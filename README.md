@@ -35,12 +35,17 @@ common device or vendor checkout is required.
 | device/xiaomi/marble | AviderMin/android_device_xiaomi_marble | avium-17.2 |
 | vendor/xiaomi/marble | AviderMin/proprietary_vendor_xiaomi_marble | avium-17.2 |
 | hardware/xiaomi | LineageOS/android_hardware_xiaomi | lineage-24.0 |
-| kernel/xiaomi/sm8450 | LineageOS/android_kernel_xiaomi_sm8450 | lineage-24.0 |
-| kernel/xiaomi/sm8450-devicetrees | LineageOS/android_kernel_xiaomi_sm8450-devicetrees | lineage-24.0 |
-| kernel/xiaomi/sm8450-modules | LineageOS/android_kernel_xiaomi_sm8450-modules | lineage-24.0 |
 
-The kernel paths follow the upstream layout. Verify the kernel, device
-trees and external modules as a set before building. The CN hardware
+The device uses the complete Marble-6.6.165-AOSP-Rootless-4K kernel set
+under `prebuilt/kernel` (archive SHA-256
+`71cab2cac3d5d81432c5d9af027da2ed1ca4782cf59e509de6a579f37288e487`).
+Verify it with `cd prebuilt/kernel && sha256sum -c SHA256SUMS`.
+The 86 first-stage modules are byte-identical to their vendor_dlkm copies.
+Recovery shares the full driver set. Android regenerates module indexes
+for each mount point. Keep the kernel, DTB, DTBO and modules together.
+See the included kernel README for provenance and testing requirements.
+
+The CN hardware
 variant loads properties/build_CN.prop for Redmi Note 12 Turbo. The base
 product uses the China OS3.0.5.0.VMRCNXM fingerprint. The OTA does
 not ship radio or bootloader partition images. The device must already
