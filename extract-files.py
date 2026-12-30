@@ -34,6 +34,7 @@ def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
 
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
+    'libaudiofoundation': lambda lib, partition: 'libaudiofoundation_system' if partition == 'system_ext' else None,
     (
         'vendor.qti.hardware.dpmservice@1.0',
         'vendor.qti.hardware.dpmservice@1.1',
@@ -48,6 +49,15 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    # IMS video uses the legacy Surface constructor.
+    'system_ext/lib64/lib-imsvideocodec.so': blob_fixup()
+        .add_needed('libgui_shim.so'),
+    # WFD needs the legacy Surface and createVirtualDisplay signatures.
+    'system_ext/lib64/libwfdmmsrc_system.so': blob_fixup()
+        .add_needed('libgui_shim.so'),
+    # Legacy HIDL WorkBundle conversion uses the pre-template BufferPoolSender.
+    'vendor/lib/c2.dolby.client.so': blob_fixup()
+        .add_needed('libcodec2_shim.so'),
     # Keep DAX audio and the Android 13 Dolby Vision media ABI separate.
     (
         'vendor/lib/c2.dolby.egl.so',
@@ -63,7 +73,7 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/etc/seccomp_policy/tcmd.policy': blob_fixup()
         .add_line_if_missing('lseek: 1'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
-        .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
+        .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V6-cpp.so'),
     'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so': blob_fixup()
         .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-21.7.so'),
     (
